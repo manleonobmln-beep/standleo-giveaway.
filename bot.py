@@ -9,7 +9,9 @@ from aiogram.enums import ParseMode
 
 TOKEN = os.environ["BOT_TOKEN"]
 ADMIN_ID = int(os.getenv("ADMIN_ID", "8927411513"))
-DB = sqlite3.connect(os.getenv("DB_PATH", "giveaway.sqlite3"))
+DB_PATH = os.getenv("DB_PATH", "/data/giveaway.sqlite3")
+os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
+DB = sqlite3.connect(DB_PATH)
 DB.row_factory = sqlite3.Row
 TZ = ZoneInfo("Asia/Yekaterinburg")
 logging.basicConfig(level=logging.INFO)
